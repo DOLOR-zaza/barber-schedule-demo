@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barber Schedule</title>
+<meta name="description" content="La app que llena la agenda de tu barbería, sube el ticket y te cobra antes de abrir.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: póster vivo en columna, una idea por banda; el poste de barbería es el hilo visual. */
+:root {
+  --bg: #07080A; --surface: #111316; --surface2: #15120D; --line: #252A30; --line-warm: #4A2A18;
+  --text: #F7F4EF; --text2: #C7C2BA; --muted: #8B9097;
+  --orange: #FF6B18; --orange2: #FF8A3D; --gold: #E5B15D; --green: #54D39A; --red: #F47777;
+  --copper: #C8794A; --silver: #BFC4CC;
+  --display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --body: Inter, 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { position: relative; padding-block: 72px; }
+.eyebrow { font: 800 12.5px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--orange2); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -.02em; }
+h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
+.lead { color: var(--text2); font-size: clamp(17px, 1.7vw, 20px); max-width: 60ch; margin: 16px 0 0; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; border-radius: 16px; font-weight: 800; text-decoration: none; font-size: 16px; transition: transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn-main { background: linear-gradient(180deg, #FF8E45, #F15A08); color: #170B03; box-shadow: 0 16px 38px rgba(255,107,24,.38), inset 0 1px 0 rgba(255,255,255,.45); }
+.btn-main::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: sheen 3.4s ease-in-out infinite; }
+.btn-ghost { border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--text); }
+.btn:hover { transform: translateY(-2px); }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; letter-spacing: .06em; }
+
+/* Atmósfera */
+.glow { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; opacity: .55; }
+.grain { position: fixed; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay; z-index: 0; }
+
+/* Hero */
+.hero { padding-block: 40px 56px; position: relative; overflow: hidden; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand-name { font: 700 19px/1 var(--display); letter-spacing: .28em; }
+.brand-tag { font-size: 11.5px; letter-spacing: .26em; color: var(--muted); margin-top: 6px; }
+.free { background: linear-gradient(180deg, #FF8E45, #F15A08); color: #170B03; box-shadow: 0 12px 30px rgba(255,107,24,.35); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; margin-top: 52px; }
+.hero h1 { font-size: clamp(44px, 7vw, 86px); line-height: .96; }
+.hero h1 .o { color: var(--orange); }
+.hero h1 .g { background: linear-gradient(90deg, #FCE3A6, #E5B15D 45%, #A8732F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.trust { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; color: var(--muted); font-size: 14px; }
+.trust b { color: var(--text); }
+
+/* Teléfono con el llamado */
+.phone-stage { position: relative; display: flex; justify-content: center; align-items: center; gap: 18px; }
+.phone { width: min(300px, 100%); aspect-ratio: 9 / 18.5; border-radius: 42px; padding: 12px; background: linear-gradient(160deg, #2A2D32, #0B0C0E); box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.12); position: relative; animation: floaty 6s ease-in-out infinite; }
+.screen { height: 100%; border-radius: 32px; background: radial-gradient(70% 45% at 50% 30%, rgba(255,107,24,.35), transparent 70%), #0A0B0D; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px; position: relative; overflow: hidden; }
+.call-eyebrow { font-size: 11px; letter-spacing: .3em; color: var(--orange2); font-weight: 800; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; margin: 26px 0 18px; display: grid; place-items: center; font: 700 28px var(--display); color: #170B03; background: linear-gradient(160deg, #FFC48F, #FF6B18); position: relative; }
+.avatar::before, .avatar::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--orange); animation: ring 2.2s ease-out infinite; }
+.avatar::after { animation-delay: 1.1s; }
+.station-label { font-size: 13px; color: var(--text2); letter-spacing: .12em; font-weight: 700; }
+.station { font: 700 96px/1 var(--display); color: var(--text); margin: 6px 0 18px; }
+.coming { width: 100%; padding: 14px; border-radius: 16px; background: var(--orange); color: #170B03; font-weight: 900; }
+.pole { width: 74px; flex-shrink: 0; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+
+/* Dolor */
+.pain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.pain div { padding: 18px 20px; border-radius: 16px; background: rgba(244,119,119,.06); border: 1px solid rgba(244,119,119,.22); font-weight: 600; position: relative; }
+.pain s { text-decoration: none; position: relative; }
+.pain s::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 3px; background: var(--red); border-radius: 2px; transform-origin: left; transform: scaleX(1); }
+.pre .pain s::after, .pain.pre s::after { transform: scaleX(0); }
+.pain.on s::after { animation: strike .7s .3s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Motores */
+.engines { display: grid; gap: 18px; margin-top: 34px; }
+.engine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 28px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0)), var(--surface); align-items: center; }
+.engine .num { font: 700 14px var(--display); color: var(--muted); letter-spacing: .14em; }
+.engine h3 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.05; margin-top: 8px; }
+.engine .tag { color: var(--orange2); font-weight: 700; margin-top: 6px; }
+.engine ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.engine li { display: flex; gap: 12px; color: var(--text2); }
+.engine li::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; margin-top: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+.engine li b { color: var(--text); }
+.visual { border-radius: 20px; padding: 22px; background: #0B0C0E; border: 1px solid var(--line); min-width: 0; }
+
+/* Visual: agenda */
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.slot { padding: 14px 8px; border-radius: 12px; text-align: center; font: 700 16px var(--display); border: 1px solid var(--line); color: var(--text2); }
+.slot small { display: block; font: 700 10.5px var(--body); letter-spacing: .08em; margin-top: 4px; color: var(--muted); }
+.slot.busy { opacity: .45; text-decoration: line-through; }
+.slot.freed { border-color: var(--green); color: var(--green); animation: pop 3.6s ease-in-out infinite; }
+.slot.freed small { color: var(--green); }
+.toast { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(84,211,154,.4); background: rgba(84,211,154,.08); font-size: 14px; color: var(--text); }
+
+/* Visual: niveles */
+.tiers { display: grid; gap: 10px; }
+.tier { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); }
+.tier .badge { padding: 5px 10px; border-radius: 999px; font: 900 11px var(--body); letter-spacing: .1em; color: #1C1F24; }
+.tier .p { font: 700 20px var(--display); }
+.t1 .badge { background: linear-gradient(135deg, #F4C3A0, #C8794A 55%, #6E3A1C); color: #2A1206; }
+.t2 { border-color: rgba(221,225,231,.4); box-shadow: 0 0 0 1px rgba(221,225,231,.12), 0 12px 30px rgba(191,196,204,.10); }
+.t2 .badge { background: linear-gradient(135deg, #FFFFFF, #BFC4CC 55%, #5E636C); }
+.t3 .badge { background: linear-gradient(135deg, #FFF0C6, #E5B15D 55%, #7A4E1C); color: #2B1A05; }
+.upsell { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(246,212,143,.5); color: #F6D48F; font-size: 14px; font-weight: 700; }
+
+/* Visual: Club */
+.club { background: radial-gradient(80% 60% at 100% 0%, rgba(229,177,93,.18), transparent 70%), #0B0C0E; border-color: rgba(246,212,143,.3); }
+.club-price { font: 700 clamp(44px, 6vw, 64px)/1 var(--display); color: #F6D48F; }
+.club-price small { font: 600 16px var(--body); color: var(--text2); }
+.vt { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vt th { text-align: left; color: var(--muted); font-weight: 800; font-size: 11.5px; letter-spacing: .08em; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.vt td { padding: 9px 6px; border-bottom: 1px solid #1A1D21; color: var(--text2); }
+.vt td:last-child { color: #F6D48F; font-weight: 800; }
+.dayone { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(229,177,93,.08); border: 1px solid rgba(246,212,143,.3); }
+.dayone .big { font: 700 34px var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Visual: referidos + link */
+.ladder { display: grid; gap: 10px; }
+.rung { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); }
+.rung .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--green); color: #06140D; flex-shrink: 0; }
+.rung.top { border-color: rgba(246,212,143,.45); background: rgba(229,177,93,.07); }
+.rung.top .n { background: var(--gold); color: #2B1A05; }
+.code { margin-top: 14px; padding: 14px; border-radius: 14px; border: 1px dashed var(--green); text-align: center; font: 700 26px var(--display); letter-spacing: .14em; }
+.sources { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.sources span { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--text2); }
+
+/* Visual: experiencia */
+.late { padding: 16px; border-radius: 16px; border: 1px solid rgba(112,167,255,.35); background: rgba(112,167,255,.07); }
+.late b { color: var(--text); }
+.opt { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #0E1014; border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+.opt span:last-child { color: var(--green); }
+
+/* Dueño */
+.owner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; margin-top: 32px; align-items: start; }
+.panel { padding: 26px; border-radius: 24px; border: 1px solid rgba(84,211,154,.35); background: rgba(84,211,154,.06); }
+.panel .big { font: 700 clamp(46px, 6vw, 64px)/1 var(--display); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.rows { display: grid; gap: 10px; margin-top: 18px; }
+.rows div { display: flex; justify-content: space-between; gap: 12px; color: var(--text2); font-size: 15px; }
+.rows div span:last-child { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
+.controls { padding: 26px; border-radius: 24px; border: 1px solid var(--line); background: var(--surface); }
+.controls ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.controls li { display: flex; gap: 12px; color: var(--text2); }
+.controls li::before { content: "✓"; color: var(--orange2); font-weight: 900; }
+.pay { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pay span { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.pay span.on { border-color: var(--orange); background: rgba(255,107,24,.12); color: var(--orange2); }
+
+/* Cierre */
+.close { text-align: center; padding-block: 84px 64px; overflow: hidden; }
+.close h2 { font-size: clamp(36px, 6vw, 68px); }
+.close .ctas { justify-content: center; }
+.fine { color: var(--muted); font-size: 13px; margin-top: 40px; }
+
+/* Movimiento */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes ring { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes sheen { 0% { transform: translateX(-160%) skewX(-18deg); } 55%, 100% { transform: translateX(380%) skewX(-18deg); } }
+@keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+@keyframes pop { 0%, 60%, 100% { transform: none; box-shadow: none; } 70% { transform: scale(1.06); box-shadow: 0 0 24px rgba(84,211,154,.45); } }
+.rv { transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.rv.pre { opacity: 0; transform: translateY(30px); }
+.hero .in { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+.hero .in:nth-child(2) { animation-delay: .08s; } .hero .in:nth-child(3) { animation-delay: .16s; } .hero .in:nth-child(4) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv.pre { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .hero-grid, .engine, .owner { grid-template-columns: minmax(0, 1fr); }
+  .engine .visual { order: 2; }
+  .band { padding-block: 56px; }
+  .pole { display: none; }
+}
+@media (max-width: 520px) {
+  .pain { grid-template-columns: minmax(0, 1fr); }
+  .engine { padding: 20px; }
+  .station { font-size: 80px; }
+}
+</style>
+</head>
+<body>
+<svg class="grain" aria-hidden="true"><filter id="fg"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fg)"/></svg>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="glow" style="width:620px;height:620px;right:-160px;top:-180px;background:rgba(255,107,24,.55)"></div>
+  <div class="glow" style="width:420px;height:420px;left:-180px;top:40%;background:rgba(229,177,93,.22)"></div>
+  <div class="wrap">
+    <div class="brand in">
+      <div><div class="brand-name">BARBER SCHEDULE</div><div class="brand-tag">LA APP PARA BARBERÍAS QUE QUIEREN CRECER</div></div>
+      <span class="chip free">30 DÍAS GRATIS</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow in">Agenda · Cobro · Club · Referidos</p>
+        <h1 class="in">Llena la silla.<br><span class="o">Sube el ticket.</span><br><span class="g">Cobra antes de abrir.</span></h1>
+        <p class="lead in">La app que trabaja para tu barbería. Tus clientes reservan solos, regresan solos y cada visita deja más dinero. Tú lo ves todo en vivo desde el celular.</p>
+        <div class="ctas in">
+          <a class="btn btn-main" href="sala">Ver la demo en vivo <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="r/barberia-demo">Reservar como cliente nuevo</a>
+        </div>
+        <div class="trust in"><span><b>Sin filas</b> · llegan a su hora</span><span><b>Sin empalmes</b> · garantizado</span><span><b>Lista en 15 min</b></span></div>
+      </div>
+      <div class="phone-stage">
+        <svg class="pole" viewBox="0 0 100 360" aria-hidden="true">
+          <defs>
+            <radialGradient id="bpBall" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".18" stop-color="#F7D58E"/><stop offset=".55" stop-color="#C98E3C"/><stop offset=".85" stop-color="#6E4316"/><stop offset="1" stop-color="#3B230B"/></radialGradient>
+            <linearGradient id="bpMetal" x1="0" x2="1"><stop offset="0" stop-color="#4A2E10"/><stop offset=".3" stop-color="#FCE3A6"/><stop offset=".42" stop-color="#E5B15D"/><stop offset=".7" stop-color="#A8732F"/><stop offset="1" stop-color="#3A230A"/></linearGradient>
+            <linearGradient id="bpOrange" x1="0" x2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E8560A"/></linearGradient>
+            <linearGradient id="bpInk" x1="0" x2="1"><stop offset="0" stop-color="#2A2D32"/><stop offset="1" stop-color="#0E0F12"/></linearGradient>
+            <linearGradient id="bpShade" x1="0" x2="1"><stop offset="0" stop-opacity=".62"/><stop offset=".16" stop-opacity=".12"/><stop offset=".42" stop-opacity="0"/><stop offset=".72" stop-opacity=".14"/><stop offset="1" stop-opacity=".68"/></linearGradient>
+            <linearGradient id="bpGlint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0"/><stop offset=".15" stop-color="#FFF" stop-opacity=".75"/><stop offset=".85" stop-color="#FFF" stop-opacity=".5"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+            <radialGradient id="bpGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF6B18" stop-opacity=".35"/><stop offset="1" stop-color="#FF6B18" stop-opacity="0"/></radialGradient>
+            <clipPath id="bpTube"><rect x="24" y="64" width="52" height="232"/></clipPath>
+            <path id="bpStripe" d="M24 0 C24 -26.7 76 -19.3 76 -46 L76 -29 C76 -2.3 24 -9.7 24 17 Z"/>
+          </defs>
+          <ellipse cx="50" cy="180" rx="70" ry="150" fill="url(#bpGlow)"/>
+          <rect x="44" y="34" width="12" height="14" rx="3" fill="url(#bpMetal)"/>
+          <circle cx="50" cy="24" r="15" fill="url(#bpBall)"/>
+          <ellipse cx="45" cy="18" rx="5" ry="3.2" fill="#FFF" opacity=".7"/>
+          <rect x="16" y="46" width="68" height="18" rx="5" fill="url(#bpMetal)"/>
+          <rect x="24" y="64" width="52" height="232" fill="#F3EEE6"/>
+          <g clip-path="url(#bpTube)"><g id="bpStripes"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 -68" dur="2.2s" repeatCount="indefinite"/></g>
+            <rect x="24" y="64" width="52" height="232" fill="url(#bpShade)"/>
+            <rect x="33" y="64" width="5" height="232" fill="url(#bpGlint)"/>
+            <rect x="68" y="64" width="2" height="232" fill="url(#bpGlint)" opacity=".35"/>
+          </g>
+          <rect x="16" y="296" width="68" height="18" rx="5" fill="url(#bpMetal)"/>
+          <path d="M22 314 L78 314 L84 342 L16 342 Z" fill="url(#bpInk)"/>
+          <rect x="12" y="342" width="76" height="8" rx="3" fill="url(#bpMetal)"/>
+        </svg>
+        <div class="phone" role="img" aria-label="Pantalla de la app: te están llamando, pasa a la estación 3">
+          <div class="screen">
+            <div class="call-eyebrow">TE ESTÁN LLAMANDO</div>
+            <div class="avatar">AR</div>
+            <div class="station-label">PASA A LA ESTACIÓN</div>
+            <div class="station">3</div>
+            <div class="coming">Voy para allá</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- DOLOR -->
+<section class="band">
+  <div class="wrap rv">
+    <p class="eyebrow">¿Te suena?</p>
+    <h2>Lo que hoy le cuesta dinero a tu barbería.</h2>
+    <div class="pain">
+      <div><s>Citas que no llegan</s> y sillas vacías.</div>
+      <div><s>Cancelaciones</s> que nadie vuelve a llenar.</div>
+      <div><s>Clientes esperando</s> en fila.</div>
+      <div>No sabes <s>cuánto vendió hoy</s> cada barbero.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTORES -->
+<section class="band">
+  <div class="glow" style="width:520px;height:520px;right:-200px;top:10%;background:rgba(255,107,24,.18)"></div>
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Así lo resuelve Barber Schedule</p>
+      <h2>5 motores que ponen dinero en tu caja.</h2>
+    </div>
+    <div class="engines">
+
+      <article class="engine rv">
+        <div>
+          <div class="num">MOTOR 1</div>
+          <h3>Agenda sin huecos</h3>
+          <div class="tag">Cada lugar que se libera, se vuelve a vender.</div>
+          <ul>
+            <li><span><b>Confirmación por WhatsApp</b> un día antes. Si no responde, el lugar se libera solo.</span></li>
+            <li><span><b>Lista de espera</b> que le ofrece el lugar al siguiente en segundos.</span></li>
+            <li><span><b>Anticipo inteligente</b>: solo a clientes nuevos o con faltas previas.</span></li>
+            <li><span><b>Cero empalmes</b>: cada servicio bloquea su tiempo real, y el sistema lo garantiza aunque dos reserven al mismo segundo.</span></li>
+          </ul>
+        </div>
+        <div class="visual" aria-label="Agenda: un lugar liberado se ofrece a la lista de espera">
+          <div class="slots">
+            <div class="slot busy">10:00<small>ocupado</small></div>
+            <div class="slot freed">10:30<small>¡se liberó!</small></div>
+            <div class="slot busy">11:00<small>ocupado</small></div>
+            <div class="slot">11:30<small>libre</small></div>
+            <div class="slot busy">12:00<small>ocupado</small></div>
+            <div class="slot busy">12:30<small>ocupado</small></div>
+          </div>
+          <div class="toast">🔔 <b>¡Se liberó tu horario!</b> 10:30 con Alex. Tienes 15 minutos para tomarlo.</div>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div class="visual" aria-label="Paquetes por nivel">
+          <div class="tiers">
+            <div class="tier t1"><span class="badge">ESENCIAL</span><span>Corte + barba</span><span class="p">$500</span></div>
+            <div class="tier t2"><span class="badge">FAVORITO</span><span>Paquete Clásico</span><span class="p">$650</span></div>
+            <div class="tier t3"><span class="badge">COMPLETO</span><span>Paquete Premium</span><span class="p">$850</span></div>
+          </div>
+          <div class="upsell">Al cobrar: “Por $150 más sube a Paquete Clásico”. Un toque y listo.</div>
+        </div>
+        <div>
+          <div class="num">MOTOR 2</div>
+          <h3>Ticket más alto</h3>
+          <div class="tag">Cada visita deja más dinero.</div>
+          <ul>
+            <li><span><b>Paquetes por nivel</b> que se ven premium y se explican solos.</span></li>
+            <li><span><b>Sube de nivel al cobrar</b>: la app lo sugiere sola, sin que el barbero tenga que venderlo.</span></li>
+            <li><span><b>Extras y productos</b> (mascarilla de oro, cejas, tinte, pomada) en el mismo cobro.</span></li>
+            <li><span><b>Propina</b> en un toque, 100 % para el barbero.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div>
+          <div class="num">MOTOR 3 · NUEVO</div>
+          <h3>Club Fresh: ingreso fijo cada mes</h3>
+          <div class="tag">Tus mejores clientes pagan por adelantado y no se van.</div>
+          <ul>
+            <li><span><b>Cortes ilimitados</b> (1 por semana) + cejas en cada visita + 1 mascarilla de oro al mes.</span></li>
+            <li><span><b>Exclusivo</b>: se desbloquea al 4.º corte. Ser del Club es estatus.</span></li>
+            <li><span><b>Cupo por barbero</b>: “Quedan 6 lugares en el Club de Alex”. Escasez real que vende.</span></li>
+            <li><span><b>Candados</b> para que nunca pierdas: 1 corte por semana, y lo que no está en el plan se cobra normal.</span></li>
+          </ul>
+        </div>
+        <div class="visual club" aria-label="Club Fresh: precio y valor para el cliente">
+          <div class="club-price">$799 <small>al mes</small></div>
+          <table class="vt">
+            <thead><tr><th>Si viene</th><th>Hoy paga</th><th>Con el Club recibe</th></tr></thead>
+            <tbody>
+              <tr><td>4 veces</td><td>$1,200</td><td>$1,550</td></tr>
+              <tr><td>3 veces</td><td>$900</td><td>$1,185</td></tr>
+              <tr><td>2 veces</td><td>$600</td><td>$820</td></tr>
+            </tbody>
+          </table>
+          <div class="dayone">
+            <div style="color:var(--text2);font-size:13px;font-weight:700;letter-spacing:.06em">EJEMPLO: 30 MIEMBROS</div>
+            <div class="big"><span data-count="23970">$23,970</span></div>
+            <div style="color:var(--text2);font-size:14px">cobrados el día 1, antes de abrir la puerta.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div class="visual" aria-label="Escalera de premios por referidos">
+          <div class="ladder">
+            <div class="rung"><span class="n">1</span><span><b>1 amigo</b> · Cejas gratis</span></div>
+            <div class="rung"><span class="n">3</span><span><b>3 amigos</b> · Un corte gratis</span></div>
+            <div class="rung top"><span class="n">5</span><span><b>5 amigos</b> · Un mes de Club Fresh gratis</span></div>
+          </div>
+          <div class="code">AARON-Y8S</div>
+          <div class="sources"><span>Instagram</span><span>Google Maps</span><span>WhatsApp Business</span></div>
+        </div>
+        <div>
+          <div class="num">MOTOR 4 · NUEVO</div>
+          <h3>Clientes nuevos sin pagar anuncios</h3>
+          <div class="tag">Tus clientes venden por ti. Tu Instagram reserva por ti.</div>
+          <ul>
+            <li><span><b>Invita y gana</b>: el amigo tiene 50 % en su primer corte y quien invita sube de premio.</span></li>
+            <li><span><b>Solo cuenta si el amigo vino y pagó</b>. Sin trampas.</span></li>
+            <li><span><b>Tu link de reserva</b> en la bio, en Maps y en WhatsApp: reservan 24/7 en 3 pasos, sin descargar nada y sin que contestes mensajes.</span></li>
+            <li><span>Al terminar, <b>los invita a la app</b>: puntos, check-in VIP y su propio código para invitar.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div>
+          <div class="num">MOTOR 5</div>
+          <h3>Una experiencia que se recomienda</h3>
+          <div class="tag">Lo que hace que te elijan otra vez.</div>
+          <ul>
+            <li><span><b>Cero filas</b>: check-in VIP y el aviso “Pasa a la estación 3” cuando su barbero está listo.</span></li>
+            <li><span><b>¿Su barbero va tarde?</b> Le ofrece otro barbero de tu misma barbería o esperar con puntos extra.</span></li>
+            <li><span><b>“Ya te toca”</b> según su ritmo, y “repetir mi último corte” en un toque.</span></li>
+            <li><span><b>Fresh Check</b>: su opinión después de cada visita.</span></li>
+          </ul>
+        </div>
+        <div class="visual" aria-label="Aviso de barbero retrasado con opciones">
+          <div class="late"><b>Alex va con ~20 min de retraso.</b><br><span style="color:var(--text2);font-size:14px">Tu cita de las 16:00 sigue protegida.</span></div>
+          <div class="opt"><span>Cambiar con Diego · ★ 4.8</span><span>misma hora</span></div>
+          <div class="opt"><span>Esperar a Alex</span><span>+50 pts</span></div>
+          <div class="opt"><span>Mover mi cita</span><span>prioridad</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DUEÑO -->
+<section class="band">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Para ti, dueño</p>
+      <h2>Tú mandas. La app te dice cuánto te generó.</h2>
+      <p class="lead">El panel suma lo que no habrías cobrado sin la app, en vivo y sin hojas de cálculo.</p>
+    </div>
+    <div class="owner">
+      <div class="panel rv">
+        <div style="color:var(--green);font-weight:900;font-size:12.5px;letter-spacing:.16em">BARBER SCHEDULE TE GENERÓ · HOY</div>
+        <div class="big"><span data-count="2310">$2,310</span></div>
+        <div class="rows">
+          <div><span>Huecos llenados por lista de espera</span><span>+$650</span></div>
+          <div><span>Subidas de paquete al cobrar</span><span>+$300</span></div>
+          <div><span>Extras y productos</span><span>+$560</span></div>
+          <div><span>Clientes nuevos por referidos</span><span>+$450</span></div>
+          <div><span>Reservas desde tu link</span><span>+$350</span></div>
+        </div>
+        <div style="color:var(--muted);font-size:12.5px;margin-top:14px">Ejemplo de una sesión de la demo. En el piloto se calcula con tus datos reales.</div>
+      </div>
+      <div class="controls rv">
+        <div style="font:700 22px var(--display)">Ajustes en tus manos</div>
+        <ul>
+          <li>Precios de cada servicio y paquete.</li>
+          <li>Horario de la barbería y día de descanso de cada barbero.</li>
+          <li>Reglas del Club: precio, desbloqueo y cupo.</li>
+          <li>Tu link de reserva, listo para copiar y pegar.</li>
+        </ul>
+        <div style="margin-top:20px;font-weight:800">Cómo le pagas a cada barbero:</div>
+        <div class="pay"><span class="on">Comisión</span><span>Renta de silla</span><span>Mixto</span><span>Sueldo + comisión</span></div>
+        <div style="color:var(--text2);font-size:14px;margin-top:12px">Cada barbero ve su esquema y lo que va ganando en vivo, con su reto semanal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="close">
+  <div class="glow" style="width:700px;height:700px;left:50%;top:10%;transform:translateX(-50%);background:rgba(255,107,24,.25)"></div>
+  <div class="wrap rv" style="position:relative">
+    <p class="eyebrow">Empieza hoy</p>
+    <h2>Lista en 15 minutos.<br>30 días gratis.</h2>
+    <p class="lead" style="margin-inline:auto">Cargamos tus servicios, barberos y horarios e importamos tus clientes. Plan especial para franquicias. Privacidad en regla: aviso de privacidad y permiso de WhatsApp en cada reserva.</p>
+    <div class="ctas">
+      <a class="btn btn-main" href="sala">Ver la demo en vivo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="r/barberia-demo">Probar el link de reserva</a>
+    </div>
+    <p class="fine">Barber Schedule · Tijuana · 2026</p>
+  </div>
+</section>
+
+<script>
+// Rayas del poste: se generan una vez (menos HTML, mismo efecto)
+(function () {
+  var g = document.getElementById('bpStripes');
+  var fills = ['url(#bpOrange)', '#F3EEE6', 'url(#bpInk)', '#F3EEE6'];
+  for (var i = 0; i < 28; i++) {
+    var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#bpStripe');
+    u.setAttribute('y', String(-72 + i * 17));
+    u.setAttribute('fill', fills[i % 4]);
+    g.appendChild(u);
+  }
+})();
+// Apariciones al hacer scroll: todo es visible si el script no corre; solo se ocultan las secciones que aún no se ven.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  function count(el) {
+    if (el.dataset.done) return; el.dataset.done = '1';
+    var end = Number(el.dataset.count), t0 = null;
+    if (reduce) return;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400); var v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = '$' + v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window) || reduce) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove('pre');
+      e.target.querySelectorAll('.pain').forEach(function (p) { p.classList.add('on'); });
+      e.target.querySelectorAll('[data-count]').forEach(count);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.18 });
+  els.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.92) { el.classList.add('pre'); el.querySelectorAll('.pain').forEach(function (p) { p.classList.add('pre'); }); }
+    else { el.querySelectorAll('.pain').forEach(function (p) { p.classList.add('on'); }); el.querySelectorAll('[data-count]').forEach(count); }
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
