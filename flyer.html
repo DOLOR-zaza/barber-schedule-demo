@@ -200,7 +200,8 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 .try { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; }
 .qr { background: #fff; padding: 14px; border-radius: 22px; width: 230px; box-shadow: 0 0 0 6px rgba(255,107,24,.25), 0 20px 60px rgba(0,0,0,.5); }
 .qr svg { display: block; width: 100%; height: auto; }
-.url { margin-top: 12px; color: var(--gold); font-weight: 800; font-size: 14px; word-break: break-all; }
+.try > div:first-child { display: flex; flex-direction: column; align-items: center; }
+.url { text-align: center; margin-top: 12px; color: var(--gold); font-weight: 800; font-size: 14px; word-break: break-all; }
 .switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; background: #0B0D10; border: 1px solid var(--line); margin-bottom: 8px; font-weight: 700; }
 .switch i { font-style: normal; font-size: 12px; font-weight: 900; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); }
 .switch i.off { border-color: var(--line); color: var(--muted); }
@@ -349,7 +350,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 
       <article class="engine rv">
         <div class="visual" aria-label="Propuesta de cambio de horario al cliente">
-          <div class="late"><b>La barbería te propone otra hora</b><br><span style="color:var(--text2);font-size:14px">¿Te movemos a las 12:30 con Alex, en lugar de las 11:00? Así podemos darle a otro cliente un paquete de 2 horas.</span></div>
+          <div class="late"><b>La barbería te propone otra hora</b><br><span style="color:var(--text2);font-size:14px">¿Te movemos a las 12:30 con Alex, en lugar de las 11:00? Así podemos darle a otro cliente un paquete de 2 horas. <b style="color:var(--gold)">Si aceptas: +100 puntos.</b></span></div>
           <div class="opt"><span>Aceptar</span><span>se mueve</span></div>
           <div class="opt"><span>Elegir otra hora</span><span>tú decides</span></div>
           <div class="opt"><span>No, gracias</span><span>tu cita se queda igual</span></div>
@@ -359,8 +360,8 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <h3>Una agenda que no se rompe</h3>
           <div class="tag">El equipo tiene libertad y el cliente nunca se entera tarde.</div>
           <ul>
-            <li><span><b>Mover una cita es una propuesta</b>: el cliente la acepta en su app y su cita no cambia hasta que diga que sí. Sin app, la hostess le llama y marca “Confirmó por teléfono”.</span></li>
-            <li><span><b>¿El barbero no va a estar?</b> Eso no se propone: la cita pasa a otro barbero <b>a la misma hora</b>, y si no hay nadie libre se cancela con motivo. Nadie llega a una cita sin barbero.</span></li>
+            <li><span><b>Mover una cita es una propuesta</b>: el cliente la acepta en su app y su cita no cambia hasta que diga que sí. El nuevo horario queda <b>apartado</b> para él mientras decide, y el dueño puede regalarle <b>100 puntos</b> si acepta. Sin app, la hostess le llama y marca “Confirmó por teléfono”.</span></li>
+            <li><span><b>¿El barbero no va a estar?</b> El dueño lo marca y cada cita pasa al barbero mejor calificado que esté libre <b>a la misma hora</b>. Al cliente le llega “Alex no podrá atenderte” con el <b>perfil</b> del sustituto: se queda con él, elige otra hora con Alex o cancela. Si no contesta, lo atiende el sustituto a su hora. Si no hay nadie libre, la hostess le llama.</span></li>
             <li><span><b>Cancelar siempre lleva motivo</b>, avisa al cliente y le ofrece el lugar a la lista de espera.</span></li>
             <li><span><b>Todo queda registrado</b>: quién movió qué, cuándo y por qué.</span></li>
           </ul>
@@ -595,10 +596,10 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
       </div>
     </div>
     <div class="roles rv">
-      <a class="role" href="./?rol=cliente"><b>Soy cliente</b><span>Reserva, haz check-in, acepta lo que agrega tu barbero y canjea puntos.</span></a>
+      <a class="role" href="./?rol=cliente"><b>Soy cliente</b><span>Reserva viendo el perfil de cada barbero, haz check-in, acepta lo que agrega y canjea puntos.</span></a>
       <a class="role" href="./?rol=barbero"><b>Soy barbero</b><span>Llama, inicia, agrega productos y termina. Mira lo que vas ganando.</span></a>
       <a class="role" href="./?rol=hostess"><b>Soy hostess</b><span>El mostrador: por cobrar, sin cita, por teléfono y por llamar.</span></a>
-      <a class="role" href="./?rol=admin"><b>Soy el dueño</b><span>Panel, agenda, propuestas de cambio, descansos, precios y duración.</span></a>
+      <a class="role" href="./?rol=admin"><b>Soy el dueño</b><span>Panel, agenda, ausencias, propuestas de cambio, descansos, perfiles y duración.</span></a>
       <a class="role" href="r/barberia-demo"><b>Cliente nuevo</b><span>El link de reserva: 3 pasos, sin descargar nada.</span></a>
       <a class="role" href="./?rol=plataforma"><b>La plataforma</b><span>La dashboard maestra (vista de demostración).</span></a>
     </div>
