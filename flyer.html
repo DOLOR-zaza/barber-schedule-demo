@@ -168,6 +168,27 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 .rv.pre { opacity: 0; transform: translateY(30px); }
 .hero .in { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
 .hero .in:nth-child(2) { animation-delay: .08s; } .hero .in:nth-child(3) { animation-delay: .16s; } .hero .in:nth-child(4) { animation-delay: .24s; }
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.role { display: block; padding: 16px 16px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+.role:hover, .role:focus-visible { border-color: var(--orange); transform: translateY(-2px); }
+.role b { display: block; font: 700 18px var(--display); }
+.role span { display: block; margin-top: 4px; color: var(--text2); font-size: 13.5px; line-height: 1.4; }
+.try { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; }
+.qr { background: #fff; padding: 14px; border-radius: 22px; width: 230px; box-shadow: 0 0 0 6px rgba(255,107,24,.25), 0 20px 60px rgba(0,0,0,.5); }
+.qr svg { display: block; width: 100%; height: auto; }
+.url { margin-top: 12px; color: var(--gold); font-weight: 800; font-size: 14px; word-break: break-all; }
+.switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; background: #0B0D10; border: 1px solid var(--line); margin-bottom: 8px; font-weight: 700; }
+.switch i { font-style: normal; font-size: 12px; font-weight: 900; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); }
+.switch i.off { border-color: var(--line); color: var(--muted); }
+.tab { padding: 14px 16px; border-radius: 16px; background: #0D1A14; border: 1px solid rgba(84,211,154,.45); }
+.tab .ln { display: flex; justify-content: space-between; color: var(--text2); font-size: 14px; margin-top: 6px; }
+.tab .tot { display: flex; justify-content: space-between; font: 700 20px var(--display); margin-top: 10px; }
+.ask { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #1A1408; border: 1px solid #5D4523; font-size: 14px; }
+.ask .btns { display: flex; gap: 8px; margin-top: 10px; }
+.ask .btns span { flex: 1; text-align: center; padding: 8px; border-radius: 10px; border: 1px solid var(--line); font-weight: 800; font-size: 13px; }
+.ask .btns span.yes { background: var(--green); border-color: var(--green); color: #07130D; }
+@media (max-width: 860px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .try { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+@media (max-width: 520px) { .roles { grid-template-columns: 1fr; } .qr { width: 190px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv.pre { opacity: 1; transform: none; }
@@ -200,14 +221,14 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
     </div>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow in">Agenda · Cobro · Club · Referidos</p>
+        <p class="eyebrow in">Agenda · Cobro en vivo · Club · Referidos · Equipo</p>
         <h1 class="in">Llena la silla.<br><span class="o">Sube el ticket.</span><br><span class="g">Cobra antes de abrir.</span></h1>
-        <p class="lead in">La app que trabaja para tu barbería. Tus clientes reservan solos, regresan solos y cada visita deja más dinero. Tú lo ves todo en vivo desde el celular.</p>
+        <p class="lead in">La app que trabaja para tu barbería. Tus clientes reservan solos, regresan solos y cada visita deja más dinero. Cliente, barbero, hostess y dueño, conectados en vivo: lo que pasa en un teléfono aparece al instante en los demás.</p>
         <div class="ctas in">
           <a class="btn btn-main" href="sala">Ver la demo en vivo <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="r/barberia-demo">Reservar como cliente nuevo</a>
+          <a class="btn btn-ghost" href="#pruebala">Pruébala en tu celular</a>
         </div>
-        <div class="trust in"><span><b>Sin filas</b> · llegan a su hora</span><span><b>Sin empalmes</b> · garantizado</span><span><b>Lista en 15 min</b></span></div>
+        <div class="trust in"><span><b>Sin filas</b> · llegan a su hora</span><span><b>Sin empalmes</b> · garantizado</span><span><b>Nada se cobra</b> sin el OK del cliente</span></div>
       </div>
       <div class="phone-stage">
         <svg class="pole" viewBox="0 0 100 360" aria-hidden="true">
@@ -260,6 +281,8 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
       <div><s>Citas que no llegan</s> y sillas vacías.</div>
       <div><s>Cancelaciones</s> que nadie vuelve a llenar.</div>
       <div><s>Clientes esperando</s> en fila.</div>
+      <div>Clientes que <s>se van sin pagar</s>.</div>
+      <div>Un cambio de horario que <s>desacomoda todo el día</s>.</div>
       <div>No sabes <s>cuánto vendió hoy</s> cada barbero.</div>
     </div>
   </div>
@@ -271,7 +294,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Así lo resuelve Barber Schedule</p>
-      <h2>5 motores que ponen dinero en tu caja.</h2>
+      <h2>7 motores que ponen dinero en tu caja.</h2>
     </div>
     <div class="engines">
 
@@ -281,10 +304,10 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <h3>Agenda sin huecos</h3>
           <div class="tag">Cada lugar que se libera, se vuelve a vender.</div>
           <ul>
-            <li><span><b>Confirmación por WhatsApp</b> un día antes. Si no responde, el lugar se libera solo.</span></li>
-            <li><span><b>Lista de espera</b> que le ofrece el lugar al siguiente en segundos.</span></li>
-            <li><span><b>Anticipo inteligente</b>: solo a clientes nuevos o con faltas previas.</span></li>
-            <li><span><b>Cero empalmes</b>: cada servicio bloquea su tiempo real, y el sistema lo garantiza aunque dos reserven al mismo segundo.</span></li>
+            <li><span><b>¿Su hora favorita está ocupada?</b> La app le ofrece las 3 más cercanas, le aparta una de respaldo y lo anota en la lista de espera.</span></li>
+            <li><span><b>“Se liberó tu hora, ¿te cambiamos?”</b>: si acepta, su misma cita se mueve y el hueco se le ofrece al siguiente en segundos.</span></li>
+            <li><span><b>Anticipo solo a quien lo necesita</b>: clientes nuevos, con faltas o que alguna vez se fueron sin pagar.</span></li>
+            <li><span><b>Cero empalmes</b>: cada servicio aparta su tiempo, y el sistema lo garantiza aunque dos reserven al mismo segundo.</span></li>
           </ul>
         </div>
         <div class="visual" aria-label="Agenda: un lugar liberado se ofrece a la lista de espera">
@@ -296,7 +319,52 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
             <div class="slot busy">12:00<small>ocupado</small></div>
             <div class="slot busy">12:30<small>ocupado</small></div>
           </div>
-          <div class="toast">🔔 <b>¡Se liberó tu horario!</b> 10:30 con Alex. Tienes 15 minutos para tomarlo.</div>
+          <div class="toast">🔔 <b>Se liberó tu hora de las 10:30.</b> ¿Te cambiamos? Tu cita de las 11:30 se libera para alguien más.</div>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div class="visual" aria-label="Propuesta de cambio de horario al cliente">
+          <div class="late"><b>La barbería te propone otra hora</b><br><span style="color:var(--text2);font-size:14px">Vie 4 dic · 12:30 con Diego, en lugar de las 11:00 con Alex. Motivo: Alex tiene un curso.</span></div>
+          <div class="opt"><span>Aceptar</span><span>se mueve</span></div>
+          <div class="opt"><span>Elegir otra hora</span><span>tú decides</span></div>
+          <div class="opt"><span>No, gracias</span><span>se queda igual</span></div>
+        </div>
+        <div>
+          <div class="num">MOTOR 2 · NUEVO</div>
+          <h3>Una agenda que no se rompe</h3>
+          <div class="tag">El equipo tiene libertad y el cliente nunca se entera tarde.</div>
+          <ul>
+            <li><span><b>Mover una cita es una propuesta</b>: el cliente la acepta en su app y su cita no cambia hasta que diga que sí. Sin app, la hostess le llama y marca “Confirmó por teléfono”.</span></li>
+            <li><span><b>¿Emergencia?</b> A menos de 2 horas, la cita pasa a otro barbero <b>a la misma hora</b>. Nadie llega a una cita que ya no existe.</span></li>
+            <li><span><b>Cancelar siempre lleva motivo</b>, avisa al cliente y le ofrece el lugar a la lista de espera.</span></li>
+            <li><span><b>Todo queda registrado</b>: quién movió qué, cuándo y por qué.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div>
+          <div class="num">MOTOR 3 · NUEVO</div>
+          <h3>Cobro sin fugas: la cuenta en vivo</h3>
+          <div class="tag">Ni un producto sin cobrar. Ni un cliente que se vaya sin pagar.</div>
+          <ul>
+            <li><span><b>En la silla, el barbero agrega</b> la cera que usó o el aceite que le gustó al cliente.</span></li>
+            <li><span><b>El cliente lo confirma en su app</b>: “¿La quieres?”. Nada se cobra sin su OK.</span></li>
+            <li><span><b>El barbero termina y no toca dinero</b>: la cuenta aparece en el mostrador como “Por cobrar”, con el total exacto.</span></li>
+            <li><span><b>¿Se fue sin pagar?</b> Queda una deuda: no puede volver a reservar hasta pagarla y la siguiente vez deja anticipo.</span></li>
+          </ul>
+        </div>
+        <div class="visual" aria-label="Cuenta en vivo del cliente">
+          <div class="tab">
+            <div style="color:var(--green);font-weight:900;font-size:12px;letter-spacing:.14em">TU CUENTA · EN VIVO</div>
+            <div class="ln"><span>Corte + barba</span><span>$500</span></div>
+            <div class="ln"><span>Cera de fijación</span><span>$160</span></div>
+            <div class="tot"><span>Total</span><span>$660</span></div>
+          </div>
+          <div class="ask">Alex agregó: <b>Aceite para barba · $220</b>. ¿Lo quieres?
+            <div class="btns"><span>No, gracias</span><span class="yes">Lo quiero</span></div>
+          </div>
         </div>
       </article>
 
@@ -305,18 +373,19 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <div class="tiers">
             <div class="tier t1"><span class="badge">ESENCIAL</span><span>Corte + barba</span><span class="p">$500</span></div>
             <div class="tier t2"><span class="badge">FAVORITO</span><span>Paquete Clásico</span><span class="p">$650</span></div>
-            <div class="tier t3"><span class="badge">COMPLETO</span><span>Paquete Premium</span><span class="p">$850</span></div>
+            <div class="tier t3"><span class="badge">PRIVILEGIO</span><span>Paquete Premium</span><span class="p">$850</span></div>
           </div>
           <div class="upsell">Al cobrar: “Por $150 más sube a Paquete Clásico”. Un toque y listo.</div>
         </div>
         <div>
-          <div class="num">MOTOR 2</div>
+          <div class="num">MOTOR 4</div>
           <h3>Ticket más alto</h3>
           <div class="tag">Cada visita deja más dinero.</div>
           <ul>
             <li><span><b>Paquetes por nivel</b> que se ven premium y se explican solos.</span></li>
             <li><span><b>Sube de nivel al cobrar</b>: la app lo sugiere sola, sin que el barbero tenga que venderlo.</span></li>
-            <li><span><b>Extras y productos</b> (mascarilla de oro, cejas, tinte, pomada) en el mismo cobro.</span></li>
+            <li><span><b>Extras y productos</b> (Gold Mask, cejas, tinte, pomada) en el mismo cobro.</span></li>
+            <li><span><b>“El más elegido”</b> solo aparece cuando de verdad es el más vendido.</span></li>
             <li><span><b>Propina</b> en un toque, 100 % para el barbero.</span></li>
           </ul>
         </div>
@@ -324,7 +393,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 
       <article class="engine rv">
         <div>
-          <div class="num">MOTOR 3 · NUEVO</div>
+          <div class="num">MOTOR 5</div>
           <h3>Club Fresh: ingreso fijo cada mes</h3>
           <div class="tag">Tus mejores clientes pagan por adelantado y no se van.</div>
           <ul>
@@ -363,7 +432,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <div class="sources"><span>Instagram</span><span>Google Maps</span><span>WhatsApp Business</span></div>
         </div>
         <div>
-          <div class="num">MOTOR 4 · NUEVO</div>
+          <div class="num">MOTOR 6</div>
           <h3>Clientes nuevos sin pagar anuncios</h3>
           <div class="tag">Tus clientes venden por ti. Tu Instagram reserva por ti.</div>
           <ul>
@@ -377,13 +446,14 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 
       <article class="engine rv">
         <div>
-          <div class="num">MOTOR 5</div>
+          <div class="num">MOTOR 7</div>
           <h3>Una experiencia que se recomienda</h3>
           <div class="tag">Lo que hace que te elijan otra vez.</div>
           <ul>
             <li><span><b>Cero filas</b>: check-in VIP y el aviso “Pasa a la estación 3” cuando su barbero está listo.</span></li>
             <li><span><b>¿Su barbero va tarde?</b> Le ofrece otro barbero de tu misma barbería o esperar con puntos extra.</span></li>
             <li><span><b>“Ya te toca”</b> según su ritmo, y “repetir mi último corte” en un toque.</span></li>
+            <li><span><b>Barber Rewards</b>: puntos por cada visita que se canjean por cejas, Gold Mask, subir de paquete o un corte gratis.</span></li>
             <li><span><b>Fresh Check</b>: su opinión después de cada visita.</span></li>
           </ul>
         </div>
@@ -395,6 +465,113 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="band">
+  <div class="glow" style="width:520px;height:520px;left:-220px;top:20%;background:rgba(229,177,93,.14)"></div>
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Tu equipo, en orden</p>
+      <h2>Cada quien sabe qué hacer. Nadie se pisa.</h2>
+    </div>
+    <div class="engines">
+      <article class="engine rv">
+        <div>
+          <div class="num">HOSTESS</div>
+          <h3>Un mostrador que solo te habla de lo importante</h3>
+          <div class="tag">Fígaro, su asistente, al centro. Todo lo demás pasa solo.</div>
+          <ul>
+            <li><span><b>Solo excepciones</b>: quién no ha llegado, a quién hay que llamar, a quién cobrarle.</span></li>
+            <li><span><b>Cliente sin cita</b> y <b>reserva por teléfono</b> en segundos, respetando la agenda.</span></li>
+            <li><span><b>Por cobrar</b> en vivo, Club por cobrar y deudas, todo en un mismo lugar.</span></li>
+            <li><span>Tiene <b>solo los permisos que tú le das</b>, y tú ves quién hizo cada cosa.</span></li>
+          </ul>
+        </div>
+        <div class="visual" aria-label="Mostrador de la hostess">
+          <div class="late"><b>Buenas tardes</b><br><span style="color:var(--text2);font-size:14px">3 cosas necesitan tu atención</span></div>
+          <div class="opt"><span>Juan P. · terminó su servicio</span><span>Por cobrar $660</span></div>
+          <div class="opt"><span>Rosa M. · no ha dicho que llegó</span><span>Llamar</span></div>
+          <div class="opt"><span>Memo C. · su Club vence mañana</span><span>Cobrar mes</span></div>
+        </div>
+      </article>
+
+      <article class="engine rv">
+        <div class="visual" aria-label="Descansos y tiempo real por servicio">
+          <div class="late"><b>Tu lunch empieza en 8 min</b><br><span style="color:var(--text2);font-size:14px">14:00–15:00. Nadie puede reservar contigo en ese horario.</span></div>
+          <div class="opt"><span>Corte clásico · típico 45 min</span><span>Real: 42 min</span></div>
+          <div class="opt"><span>Por barbero</span><span>Alex 40 · Diego 47</span></div>
+        </div>
+        <div>
+          <div class="num">BARBEROS</div>
+          <h3>Descansos fijos y tiempos reales</h3>
+          <div class="tag">El lunch se respeta y la agenda aprende cuánto tarda cada servicio.</div>
+          <ul>
+            <li><span><b>Descansos y lunch fijos</b> cada semana: nadie reserva encima y el barbero recibe un aviso 10 minutos antes.</span></li>
+            <li><span><b>¿Sigue con un cliente?</b> Su lunch empieza al terminar y acaba a la hora fijada: el siguiente cliente no espera.</span></li>
+            <li><span><b>Tiempo real de cada servicio</b>: la app mide inicio y fin y te sugiere ajustar la agenda con datos, por barbería y por barbero.</span></li>
+            <li><span>Cada barbero ve <b>lo que va ganando en vivo</b>, con su reto semanal.</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMA -->
+<section class="band">
+  <div class="wrap">
+    <div class="owner">
+      <div class="rv">
+        <p class="eyebrow">Detrás de cada barbería</p>
+        <h2>Una plataforma que crece contigo.</h2>
+        <p class="lead">Desde la <b>dashboard maestra</b>, Barber Schedule decide qué tiene cada barbería según su plan y su tamaño: una barbería pequeña cobra con el barbero; una con recepción, con la hostess. Un cambio y toda la app se ajusta al instante.</p>
+        <ul style="color:var(--text2);line-height:1.7;margin-top:14px">
+          <li>Funciones por barbería: Club, referidos, puntos, Fígaro, lista de espera, familias, anticipo.</li>
+          <li>Con <b>doble factor</b> y bitácora de cada cambio. Ninguna barbería ve lo de otra.</li>
+          <li>Las peticiones de los dueños llegan solas, por Fígaro.</li>
+        </ul>
+      </div>
+      <div class="panel rv">
+        <div style="color:var(--gold);font-weight:900;font-size:12.5px;letter-spacing:.16em">BARBERÍA DEMO · FUNCIONES</div>
+        <div style="margin-top:14px">
+          <div class="switch"><span>Club Fresh</span><i>PRENDIDO</i></div>
+          <div class="switch"><span>Invita y gana</span><i>PRENDIDO</i></div>
+          <div class="switch"><span>Barber Rewards</span><i>PRENDIDO</i></div>
+          <div class="switch"><span>Lista de espera</span><i>PRENDIDO</i></div>
+          <div class="switch"><span>Cobro automático con tarjeta</span><i class="off">PRÓXIMAMENTE</i></div>
+        </div>
+        <div style="color:var(--muted);font-size:12.5px;margin-top:10px">En la demo puedes prenderlas y apagarlas y ver cómo cambia la app del cliente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRUÉBALA -->
+<section class="band" id="pruebala">
+  <div class="glow" style="width:600px;height:600px;right:-220px;top:0;background:rgba(255,107,24,.18)"></div>
+  <div class="wrap">
+    <div class="try rv">
+      <div>
+        <div class="qr" role="img" aria-label="Código QR para abrir la demo en tu celular"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h39v39H0z"/><path stroke="#0B0C0E" d="M1 1.5h7m1 0h4m1 0h5m1 0h5m1 0h1m4 0h7M1 2.5h1m5 0h1m1 0h6m1 0h1m3 0h1m1 0h1m1 0h4m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h1m2 0h6m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h1m1 0h1m6 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h3m3 0h1m6 0h2m2 0h1m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 8.5h1m4 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1M1 9.5h1m2 0h7m1 0h1m1 0h2m4 0h1m1 0h2m3 0h1m2 0h1m2 0h1m1 0h3M2 10.5h2m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m2 0h4m3 0h3m1 0h1M4 11.5h2m1 0h2m2 0h4m1 0h2m1 0h3m1 0h2m1 0h3m2 0h1m5 0h1M3 12.5h1m4 0h3m2 0h1m1 0h1m1 0h5m1 0h3m3 0h4m1 0h4M2 13.5h1m4 0h4m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m2 0h2m1 0h1m2 0h1M4 14.5h1m4 0h2m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h4m3 0h2M1 15.5h4m2 0h1m3 0h1m1 0h2m1 0h2m1 0h2m4 0h4m1 0h1m2 0h3m1 0h1M1 16.5h2m1 0h3m3 0h1m2 0h1m6 0h4m1 0h1m5 0h2m1 0h4M1 17.5h2m1 0h2m1 0h1m2 0h2m4 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h1m3 0h1m1 0h1M2 18.5h1m5 0h1m1 0h2m1 0h1m1 0h1m6 0h3m3 0h1m3 0h1m1 0h2M1 19.5h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h2m1 0h1m1 0h2m1 0h4m5 0h2m1 0h1M1 20.5h1m2 0h1m3 0h2m5 0h3m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1M1 21.5h2m4 0h3m1 0h3m3 0h2m1 0h2m2 0h2m2 0h7M1 22.5h1m1 0h1m1 0h2m4 0h2m1 0h3m1 0h1m1 0h1m2 0h2m2 0h3m3 0h1m1 0h1M1 23.5h3m2 0h2m3 0h2m3 0h2m4 0h1m1 0h5m1 0h1m1 0h1m1 0h1m2 0h1M1 24.5h3m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m4 0h1m3 0h2m1 0h7M3 25.5h2m2 0h7m2 0h1m1 0h1m1 0h6m2 0h2m1 0h2M1 26.5h1m3 0h1m2 0h1m1 0h6m3 0h2m1 0h2m1 0h1m1 0h2m3 0h3M1 27.5h2m2 0h5m2 0h2m2 0h1m1 0h2m7 0h4m2 0h1m1 0h3M1 28.5h1m2 0h2m3 0h2m1 0h1m4 0h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h2m1 0h1M1 29.5h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h10M9 30.5h1m6 0h1m1 0h6m4 0h2m3 0h1m1 0h2M1 31.5h7m1 0h2m1 0h2m1 0h7m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1M1 32.5h1m5 0h1m1 0h1m1 0h5m5 0h2m2 0h2m1 0h2m3 0h1m2 0h2M1 33.5h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m1 0h4m1 0h2m1 0h7m2 0h2M1 34.5h1m1 0h3m1 0h1m1 0h2m10 0h4m2 0h2m1 0h2m2 0h1m2 0h1M1 35.5h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h1m3 0h4m2 0h2m2 0h1m3 0h1M1 36.5h1m5 0h1m5 0h2m1 0h1m1 0h1m5 0h1m2 0h2m2 0h1m1 0h5M1 37.5h7m1 0h3m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h2m1 0h1m2 0h1"/></svg></div>
+        <div class="url">dolor-zaza.github.io/barber-schedule-demo</div>
+      </div>
+      <div>
+        <p class="eyebrow">Pruébala tú</p>
+        <h2>Escanea y entra a la app en tu celular.</h2>
+        <p class="lead">Es la app real en modo demostración: cada celular tiene su propia barbería de prueba. Toca lo que quieras, no se rompe nada.</p>
+      </div>
+    </div>
+    <div class="roles rv">
+      <a class="role" href="./?rol=cliente"><b>Soy cliente</b><span>Reserva, haz check-in, acepta lo que agrega tu barbero y canjea puntos.</span></a>
+      <a class="role" href="./?rol=barbero"><b>Soy barbero</b><span>Llama, inicia, agrega productos y termina. Mira lo que vas ganando.</span></a>
+      <a class="role" href="./?rol=hostess"><b>Soy hostess</b><span>El mostrador: por cobrar, sin cita, por teléfono y por llamar.</span></a>
+      <a class="role" href="./?rol=admin"><b>Soy el dueño</b><span>Panel, agenda, propuestas de cambio, descansos, precios y duración.</span></a>
+      <a class="role" href="r/barberia-demo"><b>Cliente nuevo</b><span>El link de reserva: 3 pasos, sin descargar nada.</span></a>
+      <a class="role" href="./?rol=plataforma"><b>La plataforma</b><span>La dashboard maestra (vista de demostración).</span></a>
+    </div>
+    <p class="rv" style="color:var(--muted);font-size:13.5px;margin-top:16px">¿En la computadora? Abre la <a href="sala" style="color:var(--gold)">Sala de demo</a>: los 6 teléfonos lado a lado, con demo automática.</p>
   </div>
 </section>
 
@@ -422,11 +599,11 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
       <div class="controls rv">
         <div style="font:700 22px var(--display)">Ajustes en tus manos</div>
         <ul>
-          <li>Precios de cada servicio y paquete.</li>
-          <li>Horario de la barbería y día de descanso de cada barbero.</li>
+          <li>Precios y duración de cada servicio, y tus propios servicios.</li>
+          <li>Horario, día de descanso, descansos y lunch de cada barbero.</li>
           <li>Reglas del Club: precio, desbloqueo y cupo.</li>
+          <li>Tu agenda: proponer otra hora, emergencias y cancelar con motivo.</li>
           <li>Tu link de reserva, listo para copiar y pegar.</li>
-          <li>Activa el Club cuando tu cliente paga en el mostrador.</li>
         </ul>
         <div style="margin-top:20px;font-weight:800">Tu equipo, con los permisos que tú eliges:</div>
         <div class="pay"><span class="on">Hostess</span><span>Agenda</span><span>Cobrar</span><span>Club</span><span>Reportes</span></div>
@@ -444,13 +621,13 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
   <div class="glow" style="width:700px;height:700px;left:50%;top:10%;transform:translateX(-50%);background:rgba(255,107,24,.25)"></div>
   <div class="wrap rv" style="position:relative">
     <p class="eyebrow">Empieza hoy</p>
-    <h2>Lista en 15 minutos.<br>30 días gratis.</h2>
-    <p class="lead" style="margin-inline:auto">Cargamos tus servicios, barberos y horarios e importamos tus clientes. Plan especial para franquicias. Privacidad en regla: aviso de privacidad y permiso de WhatsApp en cada reserva.</p>
+    <h2>Te la dejamos lista.<br>30 días gratis.</h2>
+    <p class="lead" style="margin-inline:auto">Arrancas con un catálogo típico de barbería y lo ajustas a tu medida: servicios, precios, tiempos, barberos y horarios. Plan especial para franquicias. Privacidad en regla: aviso de privacidad y permiso de mensajes en cada reserva.</p>
     <div class="ctas">
       <a class="btn btn-main" href="sala">Ver la demo en vivo <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="r/barberia-demo">Probar el link de reserva</a>
+      <a class="btn btn-ghost" href="#pruebala">Pruébala en tu celular</a>
     </div>
-    <p class="fine">Barber Schedule · Tijuana · 2026</p>
+    <p class="fine">Barber Schedule · Tijuana · 2026 · WhatsApp y cobro automático con tarjeta: próximamente.</p>
   </div>
 </section>
 
