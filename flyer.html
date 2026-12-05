@@ -139,6 +139,13 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 /* Dueño */
 .owner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; margin-top: 32px; align-items: start; }
 .stack { display: grid; gap: 22px; }
+.day { padding: 14px 16px; border-radius: 16px; background: #0B0D10; border: 1px solid var(--line); margin-bottom: 12px; }
+.day-head { color: var(--text2); font-weight: 900; font-size: 12px; letter-spacing: .14em; margin-bottom: 6px; }
+.appt { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 9px 10px; border-radius: 10px; font-size: 14px; color: var(--text2); }
+.appt time { color: var(--muted); font-weight: 800; font-variant-numeric: tabular-nums; }
+.appt b { color: var(--text); }
+.appt.lunch { background: repeating-linear-gradient(135deg, rgba(229,177,93,.10) 0 8px, rgba(229,177,93,.03) 8px 16px); border: 1px dashed rgba(229,177,93,.45); }
+.appt.lunch b, .appt.lunch time { color: var(--gold); }
 .feed { padding: 22px 24px; border-radius: 24px; border: 1px solid var(--line); background: var(--surface); }
 .feed-head { display: flex; align-items: center; gap: 10px; color: var(--text2); font-weight: 900; font-size: 12.5px; letter-spacing: .16em; margin-bottom: 8px; }
 .live { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(84,211,154,.18); animation: pulse 1.8s infinite; }
@@ -342,10 +349,10 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 
       <article class="engine rv">
         <div class="visual" aria-label="Propuesta de cambio de horario al cliente">
-          <div class="late"><b>La barbería te propone otra hora</b><br><span style="color:var(--text2);font-size:14px">Vie 4 dic · 12:30 con Diego, en lugar de las 11:00 con Alex. Motivo: Alex tiene un curso.</span></div>
+          <div class="late"><b>La barbería te propone otra hora</b><br><span style="color:var(--text2);font-size:14px">¿Te movemos a las 12:30 con Alex, en lugar de las 11:00? Así podemos darle a otro cliente un paquete de 2 horas.</span></div>
           <div class="opt"><span>Aceptar</span><span>se mueve</span></div>
           <div class="opt"><span>Elegir otra hora</span><span>tú decides</span></div>
-          <div class="opt"><span>No, gracias</span><span>se queda igual</span></div>
+          <div class="opt"><span>No, gracias</span><span>tu cita se queda igual</span></div>
         </div>
         <div>
           <div class="num">MOTOR 2 · NUEVO</div>
@@ -353,7 +360,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <div class="tag">El equipo tiene libertad y el cliente nunca se entera tarde.</div>
           <ul>
             <li><span><b>Mover una cita es una propuesta</b>: el cliente la acepta en su app y su cita no cambia hasta que diga que sí. Sin app, la hostess le llama y marca “Confirmó por teléfono”.</span></li>
-            <li><span><b>¿Emergencia?</b> A menos de 2 horas, la cita pasa a otro barbero <b>a la misma hora</b>. Nadie llega a una cita que ya no existe.</span></li>
+            <li><span><b>¿El barbero no va a estar?</b> Eso no se propone: la cita pasa a otro barbero <b>a la misma hora</b>, y si no hay nadie libre se cancela con motivo. Nadie llega a una cita sin barbero.</span></li>
             <li><span><b>Cancelar siempre lleva motivo</b>, avisa al cliente y le ofrece el lugar a la lista de espera.</span></li>
             <li><span><b>Todo queda registrado</b>: quién movió qué, cuándo y por qué.</span></li>
           </ul>
@@ -392,7 +399,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
             <div class="tier t2"><span class="badge">FAVORITO</span><span>Paquete Clásico</span><span class="p">$650</span></div>
             <div class="tier t3"><span class="badge">PRIVILEGIO</span><span>Paquete Premium</span><span class="p">$850</span></div>
           </div>
-          <div class="upsell">Al cobrar: “Por $150 más sube a Paquete Clásico”. Un toque y listo.</div>
+          <div class="upsell">Al reservar: “Por $150 más sube a Paquete Clásico”. Se decide antes del corte, no después.</div>
         </div>
         <div>
           <div class="num">MOTOR 4</div>
@@ -400,7 +407,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <div class="tag">Cada visita deja más dinero.</div>
           <ul>
             <li><span><b>Paquetes por nivel</b> que se ven premium y se explican solos.</span></li>
-            <li><span><b>Sube de nivel al cobrar</b>: la app lo sugiere sola, sin que el barbero tenga que venderlo.</span></li>
+            <li><span><b>Sube de nivel al reservar</b>: cada paquete dice cuánto cuesta el siguiente (“por $150 más”) y la app lo sugiere sola, sin que el barbero tenga que venderlo.</span></li>
             <li><span><b>Extras y productos</b> (Gold Mask, cejas, tinte, pomada) en el mismo cobro.</span></li>
             <li><span><b>“El más elegido”</b> solo aparece cuando de verdad es el más vendido.</span></li>
             <li><span><b>Propina</b> en un toque, 100 % para el barbero.</span></li>
@@ -446,16 +453,16 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
             <div class="rung top"><span class="n">5</span><span><b>5 amigos</b> · Un mes de Club Fresh gratis</span></div>
           </div>
           <div class="code">AARON-Y8S</div>
-          <div class="sources"><span>Instagram</span><span>Google Maps</span><span>WhatsApp Business</span></div>
+          <div class="sources"><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>WhatsApp</span><span>Google Maps</span><span>QR en tu local</span></div>
         </div>
         <div>
           <div class="num">MOTOR 6</div>
           <h3>Clientes nuevos sin pagar anuncios</h3>
-          <div class="tag">Tus clientes venden por ti. Tu Instagram reserva por ti.</div>
+          <div class="tag">Tus clientes venden por ti. Tu link reserva por ti.</div>
           <ul>
             <li><span><b>Invita y gana</b>: el amigo tiene 50 % en su primer corte y quien invita sube de premio.</span></li>
             <li><span><b>Solo cuenta si el amigo vino y pagó</b>. Sin trampas.</span></li>
-            <li><span><b>Tu link de reserva</b> en la bio, en Maps y en WhatsApp: reservan 24/7 en 3 pasos, sin descargar nada y sin que contestes mensajes.</span></li>
+            <li><span><b>Tu link de reserva</b> funciona donde lo pongas: la bio de Instagram, Facebook, TikTok, tu WhatsApp, Google Maps o un QR en el espejo. Reservan 24/7 en 3 pasos, sin descargar nada y sin que contestes mensajes.</span></li>
             <li><span>Al terminar, <b>los invita a la app</b>: puntos, check-in VIP y su propio código para invitar.</span></li>
           </ul>
         </div>
@@ -516,7 +523,14 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 
       <article class="engine rv">
         <div class="visual" aria-label="Descansos y tiempo real por servicio">
-          <div class="late"><b>Tu lunch empieza en 8 min</b><br><span style="color:var(--text2);font-size:14px">14:00–15:00. Nadie puede reservar contigo en ese horario.</span></div>
+          <div class="day">
+            <div class="day-head">AGENDA DE ALEX · HOY</div>
+            <div class="appt"><time>12:30</time><span><b>Juan P.</b> · Corte + barba</span></div>
+            <div class="appt"><time>13:30</time><span><b>Rosa M.</b> · Corte clásico</span></div>
+            <div class="appt lunch"><time>14:00</time><span><b>Lunch</b> · nadie puede reservar</span></div>
+            <div class="appt"><time>15:00</time><span><b>Pepe D.</b> · Barba</span></div>
+          </div>
+          <div class="late"><b>Tu lunch empieza en 8 min</b><br><span style="color:var(--text2);font-size:14px">14:00–15:00. Termina con Rosa y tómalo.</span></div>
           <div class="opt"><span>Corte clásico · típico 45 min</span><span>Real: 42 min</span></div>
           <div class="opt"><span>Por barbero</span><span>Alex 40 · Diego 47</span></div>
         </div>
@@ -607,7 +621,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
         <div class="big"><span data-count="2310">$2,310</span></div>
         <div class="rows">
           <div><span>Huecos llenados por lista de espera</span><span>+$650</span></div>
-          <div><span>Subidas de paquete al cobrar</span><span>+$300</span></div>
+          <div><span>Subidas de paquete</span><span>+$300</span></div>
           <div><span>Extras y productos</span><span>+$560</span></div>
           <div><span>Clientes nuevos por referidos</span><span>+$450</span></div>
           <div><span>Reservas desde tu link</span><span>+$350</span></div>
