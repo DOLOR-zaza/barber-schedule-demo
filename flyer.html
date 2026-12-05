@@ -138,6 +138,23 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
 
 /* Dueño */
 .owner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; margin-top: 32px; align-items: start; }
+.stack { display: grid; gap: 22px; }
+.feed { padding: 22px 24px; border-radius: 24px; border: 1px solid var(--line); background: var(--surface); }
+.feed-head { display: flex; align-items: center; gap: 10px; color: var(--text2); font-weight: 900; font-size: 12.5px; letter-spacing: .16em; margin-bottom: 8px; }
+.live { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(84,211,154,.18); animation: pulse 1.8s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(84,211,154,0); } }
+.ev { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--text2); }
+.ev:first-of-type { border-top: 0; }
+.ev time { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; }
+.ev b { color: var(--text); }
+.feed-foot { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.clubcard.wide { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 520px); justify-content: space-between; }
+.clubcard { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 22px 24px; border-radius: 24px; border: 1px solid rgba(229,177,93,.35); background: rgba(229,177,93,.06); }
+.cbig { font: 700 40px/1.05 var(--display); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.bars div { display: grid; grid-template-columns: 56px 1fr 26px; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text2); margin: 6px 0; }
+.bars i { display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #C98E3C, var(--gold)); }
+.bars b { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .clubcard.wide, .clubcard { grid-template-columns: 1fr; } }
 .panel { padding: 26px; border-radius: 24px; border: 1px solid rgba(84,211,154,.35); background: rgba(84,211,154,.06); }
 .panel .big { font: 700 clamp(46px, 6vw, 64px)/1 var(--display); margin-top: 8px; font-variant-numeric: tabular-nums; }
 .rows { display: grid; gap: 10px; margin-top: 18px; }
@@ -584,6 +601,7 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
       <p class="lead">El panel suma lo que no habrías cobrado sin la app, en vivo y sin hojas de cálculo. Tu hostess atiende el mostrador y tú decides qué puede hacer.</p>
     </div>
     <div class="owner">
+      <div class="stack">
       <div class="panel rv">
         <div style="color:var(--green);font-weight:900;font-size:12.5px;letter-spacing:.16em">BARBER SCHEDULE TE GENERÓ · HOY</div>
         <div class="big"><span data-count="2310">$2,310</span></div>
@@ -595,6 +613,16 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
           <div><span>Reservas desde tu link</span><span>+$350</span></div>
         </div>
         <div style="color:var(--muted);font-size:12.5px;margin-top:14px">Ejemplo de una sesión de la demo. En el piloto se calcula con tus datos reales.</div>
+      </div>
+      <div class="feed rv" aria-label="Actividad en vivo del panel del dueño">
+        <div class="feed-head"><span class="live"></span>ACTIVIDAD EN VIVO</div>
+        <div class="ev"><time>14:32</time><span><b>Recepción</b> cobró Corte + barba · $660 en efectivo</span></div>
+        <div class="ev"><time>14:20</time><span><b>Alex</b> agregó Cera de fijación · <b>Juan</b> la aceptó en su app</span></div>
+        <div class="ev"><time>13:05</time><span><b>Rosa M.</b> aceptó cambiar su cita a las 12:30 con Diego</span></div>
+        <div class="ev"><time>12:40</time><span><b>Diego</b> terminó con Pepe · por cobrar en recepción</span></div>
+        <div class="ev"><time>12:10</time><span>Lista de espera: <b>Luis</b> tomó el lugar de las 15:00</span></div>
+        <div class="feed-foot">Cada cosa con nombre y hora. Sin preguntar a nadie.</div>
+      </div>
       </div>
       <div class="controls rv">
         <div style="font:700 22px var(--display)">Ajustes en tus manos</div>
@@ -611,6 +639,18 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; margin-top: 12px; }
         <div style="margin-top:20px;font-weight:800">Cómo le pagas a cada barbero:</div>
         <div class="pay"><span class="on">Comisión</span><span>Renta de silla</span><span>Mixto</span><span>Sueldo + comisión</span></div>
         <div style="color:var(--text2);font-size:14px;margin-top:12px">Cada barbero ve su esquema y lo que va ganando en vivo, con su reto semanal.</div>
+      </div>
+      <div class="clubcard wide rv" aria-label="Club Fresh: ingreso fijo del mes">
+        <div>
+          <div style="color:var(--gold);font-weight:900;font-size:12px;letter-spacing:.16em">CLUB FRESH · INGRESO FIJO DEL MES</div>
+          <div class="cbig"><span data-count="23970">$23,970</span></div>
+          <div style="color:var(--text2);font-size:13.5px">cobrados por adelantado · 30 miembros</div>
+        </div>
+        <div class="bars">
+          <div><span>Alex</span><i style="width:100%"></i><b>12</b></div>
+          <div><span>Diego</span><i style="width:83%"></i><b>10</b></div>
+          <div><span>Miguel</span><i style="width:67%"></i><b>8</b></div>
+        </div>
       </div>
     </div>
   </div>
